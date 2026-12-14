@@ -1,0 +1,47 @@
+name: "T-Rex Turnpike — Support & Bug Report"
+description: "Report a bug, ask a question, or share feedback for T-Rex Turnpike."
+title: "[T-Rex Turnpike] "
+labels: ["t-rex-turnpike"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for playing **T-Rex Turnpike**! Fill out the details below so we can help quickly.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Bug Report
+        - Gameplay / Balance Feedback
+        - Feature Request
+        - General Support / Question
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Mode or Stage (optional)
+      placeholder: "e.g., Stage 3-5, Daily Run, Boss Gauntlet, Dino Garage"
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened / How can we help?
+      description: Describe the issue, steps to reproduce (if a bug), or your feedback.
+      placeholder: "Describe what you saw or what you'd like help with..."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & OS Version (optional)
+      placeholder: "e.g., Pixel 9 (Android 16), iPhone 16 Pro (iOS 19)"
