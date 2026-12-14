@@ -1,11 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=/arcside/">
-  <title>Arcside</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niz Games — Indie Mobile Arcade</title>
+  <meta name="description" content="Original arcade mobile games by Dan Nizri — Arcside and T-Rex Turnpike." />
+  <style>
+    :root {
+      --bg: #070B18;
+      --surface: #0F162D;
+      --border: rgba(148, 163, 184, 0.22);
+      --cyan: #00E5FF;
+      --gold: #F5B935;
+      --magenta: #FF2E88;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.18) 0%, transparent 46%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 64px 24px 72px; }
+    header { text-align: center; margin-bottom: 52px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(15, 22, 45, 0.8);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .game-card {
+      background: rgba(15, 22, 45, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-3px);
+    }
+    .game-card.arcside:hover { border-color: rgba(0, 229, 255, 0.55); }
+    .game-card.trex:hover { border-color: rgba(245, 185, 53, 0.6); }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #0A1024;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .game-card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .game-tagline {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .arcside .game-tagline { color: var(--cyan); }
+    .trex .game-tagline { color: var(--gold); }
+    .game-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #CBD5E1;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #06101E;
+    }
+    .arcside .btn { background: var(--cyan); }
+    .trex .btn { background: var(--gold); }
+    .btn:hover { filter: brightness(1.08); }
+    .sublink {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sublink:hover { color: var(--text); text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <p>Redirecting to <a href="/arcside/">Arcside</a>…</p>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Indie Mobile Arcade</div>
+      <h1>NIZ GAMES</h1>
+      <p class="subtitle">Fast, tactile mobile arcade games crafted for quick sessions and deep mastery.</p>
+    </header>
+
+    <main class="games">
+      <article class="game-card trex">
+        <div class="card-head">
+          <div class="app-icon">
+            <img src="/trex-turnpike/assets/icon.png" alt="T-Rex Turnpike icon" />
+          </div>
+          <div>
+            <h2>T-Rex Turnpike</h2>
+            <div class="game-tagline">Steer. Blast. Dominate.</div>
+          </div>
+        </div>
+        <p class="game-desc">
+          Command a cyber-dino squad down 10 neon-forged worlds in a one-thumb 3D highway shooter. Charge gates, toggle formations, unlock 21 dino skins, and conquer the 10-Boss Final Gauntlet.
+        </p>
+        <div class="tags">
+          <span class="tag">50 Stages</span>
+          <span class="tag">10 Bosses</span>
+          <span class="tag">100% Offline</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/trex-turnpike/">View Game</a>
+          <a class="sublink" href="/trex-turnpike/privacy.html">Privacy</a>
+          <a class="sublink" href="https://github.com/dsn5ft/trex-turnpike/issues" target="_blank" rel="noopener">Support</a>
+        </div>
+      </article>
+
+      <article class="game-card arcside">
+        <div class="card-head">
+          <div class="app-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 100 100" fill="none">
+              <path d="M74 22 A38 38 0 1 1 20 68" stroke="#FF1E6E" stroke-width="9" stroke-linecap="round"/>
+              <path d="M30 74 A31 31 0 1 1 72 32" stroke="#00E5FF" stroke-width="11" stroke-linecap="round"/>
+              <polygon points="50,34 66,50 50,66 34,50" fill="#FFE699"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Arcside</h2>
+            <div class="game-tagline">Launch. Slingshot. Shatter.</div>
+          </div>
+        </div>
+        <p class="game-desc">
+          Curve mid-flight through 500 handcrafted neon stages across 50 chapters, battle AI or friends in local Battle Arena modes, and dive into endless Messy Mode.
+        </p>
+        <div class="tags">
+          <span class="tag">500 Stages</span>
+          <span class="tag">50 Chapters</span>
+          <span class="tag">Battle Modes</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/arcside/">View Game</a>
+          <a class="sublink" href="/arcside/privacy.html">Privacy</a>
+          <a class="sublink" href="https://github.com/dsn5ft/arcside/issues" target="_blank" rel="noopener">Support</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Dan Nizri &bull; Niz Games</p>
+    </footer>
+  </div>
 </body>
 </html>
