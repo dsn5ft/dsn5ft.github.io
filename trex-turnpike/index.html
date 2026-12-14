@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>T-Rex Turnpike — Cyber-Dino Highway Shooter</title>
-  <meta name="description" content="Lead a cyber-dino squad down 10 neon-forged worlds, smash shoot-to-charge gates, and conquer 10 colossal bosses in T-Rex Turnpike." />
+  <title>T-Rex Turnpike (Coming Soon) — Cyber-Dino Highway Shooter</title>
+  <meta name="description" content="Coming soon to iOS and Android: Lead a cyber-dino squad down 10 neon-forged worlds, smash shoot-to-charge gates, and conquer 10 colossal bosses in T-Rex Turnpike." />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <style>
     :root {
@@ -77,6 +77,33 @@
       font-weight: 700;
       letter-spacing: 0.08em;
     }
+    .coming-soon-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(245, 185, 53, 0.13);
+      border: 1px dashed rgba(245, 185, 53, 0.65);
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .coming-soon-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(245, 185, 53, 0.85);
+      flex-shrink: 0;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -123,6 +150,12 @@
       <img class="logo-img" src="./assets/logo.png" alt="T-Rex Turnpike" />
       <p class="tagline">STEER. BLAST. DOMINATE.</p>
       <div class="pill">50 STAGES &bull; 10 WORLDS &bull; 10-BOSS GAUNTLET &bull; 100% OFFLINE</div>
+      <div class="coming-soon-wrap">
+        <div class="coming-soon-badge">
+          <span class="coming-soon-dot" aria-hidden="true"></span>
+          <span>Coming Soon to the App Store &amp; Google Play</span>
+        </div>
+      </div>
     </header>
 
     <section class="grid">
