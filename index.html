@@ -100,6 +100,7 @@
       flex-direction: column;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
       transition: transform 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
     }
     .game-card:hover {
       transform: translateY(-3px);
@@ -326,7 +327,7 @@
     </header>
 
     <main class="games">
-      <article class="game-card arcside">
+      <article class="game-card arcside" data-href="./arcside/">
         <div class="card-head">
           <div class="app-icon">
             <img src="./arcside/assets/icon.png" alt="Arcside icon" />
@@ -374,7 +375,7 @@
         </div>
       </article>
 
-      <article class="game-card trex">
+      <article class="game-card trex" data-href="./trex-turnpike/">
         <div class="card-head">
           <div class="app-icon">
             <img src="./trex-turnpike/assets/icon.png" alt="T-Rex Turnpike icon" />
@@ -405,7 +406,7 @@
         </div>
       </article>
 
-      <article class="game-card wordmee">
+      <article class="game-card wordmee" data-href="./wordmee/">
         <div class="card-head">
           <div class="app-icon">
             <img src="./wordmee/assets/icon.png" alt="WordMee icon" />
@@ -441,5 +442,20 @@
       <p>&copy; 2026 Dan Nizri &bull; Niz Games</p>
     </footer>
   </div>
+  <script>
+    document.querySelectorAll(".game-card[data-href]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        const sel = window.getSelection && window.getSelection().toString();
+        if (sel) return;
+        const url = card.dataset.href;
+        if (e.metaKey || e.ctrlKey) {
+          window.open(url, "_blank", "noopener");
+        } else {
+          window.location.href = url;
+        }
+      });
+    });
+  </script>
 </body>
 </html>
