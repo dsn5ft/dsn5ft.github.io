@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-Rex Turnpike — Cyber-Dino Highway Shooter</title>
+  <meta name="description" content="Lead a cyber-dino squad down 10 neon-forged worlds, smash shoot-to-charge gates, and conquer 10 colossal bosses in T-Rex Turnpike." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0c061a;
+      --surface: #160c2e;
+      --border: rgba(56, 232, 255, 0.34);
+      --cyan: #38e8ff;
+      --gold: #f5b935;
+      --ember: #ff6b2b;
+      --text: #eef3ff;
+      --muted: #b6c0dc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(114, 42, 214, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 80% 85%, rgba(255, 107, 43, 0.16) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 48px 24px 72px; }
+    .topbar {
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .topbar a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .topbar a:hover { text-decoration: underline; }
+    .hero { text-align: center; margin-bottom: 44px; }
+    .logo-img {
+      width: min(420px, 88vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+    }
+    .tagline {
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 0.98rem;
+      margin-top: 6px;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      background: rgba(22, 12, 46, 0.86);
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: rgba(22, 12, 46, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    footer {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a href="https://dsn5ft.github.io/">&larr; All Niz Games</a>
+    </nav>
+
+    <header class="hero">
+      <img class="logo-img" src="./assets/logo.png" alt="T-Rex Turnpike" />
+      <p class="tagline">STEER. BLAST. DOMINATE.</p>
+      <div class="pill">50 STAGES &bull; 10 WORLDS &bull; 10-BOSS GAUNTLET &bull; 100% OFFLINE</div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>10 Worlds &amp; 50 Stages</h2>
+        <p>Lead your cyber-dino pack with one-thumb controls across volcanic highways, iron citadels, neon skylines, cryo ridges, coral trenches, and more—flipping between Column and Phalanx formations to power up gates and thread traps.</p>
+      </div>
+      <div class="card">
+        <h2>10 Bosses &amp; Gauntlet</h2>
+        <p>Face 10 unique mechanical dino bosses—from the Mecha-Spinosaurus to Omega Rex—then test your maxed-out squad in Daily Runs and the back-to-back 10-Boss Final Gauntlet.</p>
+      </div>
+      <div class="card">
+        <h2>Dino Garage &amp; 21 Skins</h2>
+        <p>Upgrade firepower, squad count, armor, and Overdrive across 10 tiers, fuse squads into giant Alpha Dinos, and unlock 21 custom cyber-dino skins. Runs 100% offline with zero data collection.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://dsn5ft.github.io/">All Games</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/dsn5ft/dsn5ft.github.io/issues" target="_blank" rel="noopener">Support</a>
+      </p>
+      <p style="margin-top: 12px;">&copy; 2026 Dan Nizri &bull; T-Rex Turnpike</p>
+    </footer>
+  </div>
+</body>
+</html>
