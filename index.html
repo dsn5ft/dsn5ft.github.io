@@ -99,11 +99,29 @@
       object-fit: cover;
       display: block;
     }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
     .game-card h2 {
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       line-height: 1.2;
+    }
+    .status-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(245, 185, 53, 0.14);
+      border: 1px solid rgba(245, 185, 53, 0.48);
     }
     .game-tagline {
       font-size: 0.82rem;
@@ -163,6 +181,20 @@
     .store-badge svg {
       flex-shrink: 0;
       display: block;
+    }
+    .coming-soon-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 7px;
+      background: rgba(245, 185, 53, 0.10);
+      border: 1px dashed rgba(245, 185, 53, 0.55);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
     }
     .badge-text {
       display: flex;
@@ -240,7 +272,10 @@
             <img src="./trex-turnpike/assets/icon.png" alt="T-Rex Turnpike icon" />
           </div>
           <div>
-            <h2>T-Rex Turnpike</h2>
+            <div class="title-row">
+              <h2>T-Rex Turnpike</h2>
+              <span class="status-chip">Coming Soon</span>
+            </div>
             <div class="game-tagline">Steer. Blast. Dominate.</div>
           </div>
         </div>
@@ -251,6 +286,9 @@
           <span class="tag">50 Stages</span>
           <span class="tag">10 Bosses</span>
           <span class="tag">100% Offline</span>
+        </div>
+        <div class="store-badges">
+          <span class="coming-soon-bar">Coming Soon to App Store &amp; Google Play</span>
         </div>
         <div class="actions">
           <a class="btn" href="./trex-turnpike/">View Game</a>
