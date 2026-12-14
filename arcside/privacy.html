@@ -3,35 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Arcside</title>
+  <title>Arcside — Privacy Policy &amp; Support</title>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <style>
     :root {
-      --bg: #070D1D;
-      --surface: #0E1730;
-      --border: #1E2D52;
-      --cyan: #00E5FF;
-      --text: #F8FAFC;
-      --muted: #CBD5E1;
+      --bg: #070d1d;
+      --card: #0e1730;
+      --border: #00e5ff;
+      --accent: #00e5ff;
+      --gold: #ffd60a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: radial-gradient(circle at top, #13214a 0%, var(--bg) 62%);
       color: var(--text);
-      line-height: 1.7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 24px 72px; }
-    .topbar { margin-bottom: 24px; }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .topbar { margin-bottom: 20px; }
     .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(14, 23, 48, 0.85);
-      border: 1px solid rgba(0, 229, 255, 0.36);
-      color: var(--cyan);
+      background: rgba(14, 23, 48, 0.86);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      color: var(--border);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
@@ -40,24 +47,61 @@
     }
     .back-btn:hover {
       background: rgba(0, 229, 255, 0.14);
-      border-color: rgba(0, 229, 255, 0.72);
+      border-color: rgba(0, 229, 255, 0.75);
       transform: translateX(-2px);
-      text-decoration: none;
     }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    h1 { font-size: 2rem; margin-bottom: 6px; color: var(--cyan); }
-    .updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
-    h2 { font-size: 1.2rem; margin: 28px 0 10px; color: var(--text); }
-    p, li { color: var(--muted); margin-bottom: 12px; }
-    ul { padding-left: 22px; margin-bottom: 14px; }
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin: 20px 0;
+    main {
+      background: var(--card);
+      border: 2px solid rgba(0, 229, 255, 0.45);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
     }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    p, li { color: var(--text); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.9em;
+      color: #a9f6ff;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.5);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      color: #a9f6ff;
+      margin-bottom: 18px;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    a { color: var(--border); }
   </style>
 </head>
 <body>
@@ -65,38 +109,79 @@
     <nav class="topbar">
       <a class="back-btn" href="./">&larr; Back to Arcside</a>
     </nav>
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 11, 2026</p>
+    <main>
+      <div class="pill">All Ages &bull; Zero Personal Data Collected</div>
+      <h1>Arcside</h1>
+      <p class="subtitle">Privacy Policy &amp; Support — Last updated: December 11, 2026</p>
 
-    <div class="box">
-      <p style="margin-bottom: 0;"><strong>Summary:</strong> Arcside is designed for players of all ages. We do not collect, sell, or share your personal information. Game progress is stored locally on your device, ads are strictly configured for all ages (non-personalized, G-rated), and Google Play Games Services sign-in is completely optional.</p>
-    </div>
+      <p>
+        <strong>Arcside is designed for players of all ages.</strong> We do not collect, sell, or share your personal
+        information. Game progress is stored locally on your device, ads are strictly configured for all ages
+        (non-personalized, G-rated), and Google Play Games Services sign-in is completely optional.
+      </p>
 
-    <h2>1. Information We Collect</h2>
-    <p>Arcside does not require account registration and does not collect your name, email address, phone number, precise location, contacts, or photos. Your stage progress, stars, unlocked blade skins, and preferences are stored locally on your device.</p>
+      <h2>1. Information We Collect</h2>
+      <p>
+        Arcside does not require account registration and does not collect your name, email address, phone number,
+        precise location, contacts, or photos. Your stage progress, stars, unlocked blade skins, and preferences are
+        stored locally on your device.
+      </p>
 
-    <h2>2. Advertising (Google AdMob)</h2>
-    <p>Arcside uses Google AdMob to display occasional interstitial ads and optional rewarded ads. To comply with COPPA, GDPR-K, and the Google Play Families Policy, AdMob in Arcside is strictly configured as follows:</p>
-    <ul>
-      <li>Child-directed treatment and under-age-of-consent flags are enabled.</li>
-      <li>Maximum ad content rating is locked to <strong>G (General Audiences)</strong>.</li>
-      <li>All ad requests are explicitly marked <strong>non-personalized</strong> (<code>npa=1</code>).</li>
-      <li>The Android Advertising ID (<code>AD_ID</code>) permission is omitted from the app.</li>
-    </ul>
-    <p>Google may process limited technical information (such as approximate region or basic device signals) solely to serve and cap non-personalized ads and prevent fraud. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for details.</p>
+      <h2>2. Advertising (Google AdMob)</h2>
+      <p>
+        Arcside uses Google AdMob to display occasional interstitial ads and optional rewarded ads. To comply with
+        COPPA, GDPR-K, and the Google Play Families Policy, AdMob in Arcside is strictly configured as follows:
+      </p>
+      <ul>
+        <li>Child-directed treatment and under-age-of-consent flags are enabled.</li>
+        <li>Maximum ad content rating is locked to <strong>G (General Audiences)</strong>.</li>
+        <li>All ad requests are explicitly marked <strong>non-personalized</strong> (<code>npa=1</code>).</li>
+        <li>The Android Advertising ID (<code>AD_ID</code>) permission is omitted from the app.</li>
+      </ul>
+      <p>
+        Google may process limited technical information (such as approximate region or basic device signals) solely
+        to serve and cap non-personalized ads and prevent fraud. See
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>
+        for details.
+      </p>
 
-    <h2>3. Google Play Games Services (Optional, Android)</h2>
-    <p>On Android, players may optionally sign in to Google Play Games Services to unlock achievements, appear on leaderboards, and sync game progress across devices via Saved Games (Cloud Save). Sign-in is never required to play Arcside.</p>
-    <p>If you choose to sign in, Google manages your Play Games profile, achievements, leaderboard scores, and encrypted cloud save snapshots under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. You can view or delete your Play Games profile and saved game data at any time in your Android device's <strong>Settings &rarr; Google &rarr; Play Games</strong> or at <a href="https://myaccount.google.com/" target="_blank" rel="noopener">myaccount.google.com</a>.</p>
+      <h2>3. Google Play Games Services (Optional, Android)</h2>
+      <p>
+        On Android, players may optionally sign in to Google Play Games Services to unlock achievements, appear on
+        leaderboards, and sync game progress across devices via Saved Games (Cloud Save). Sign-in is never required
+        to play Arcside.
+      </p>
+      <p>
+        If you choose to sign in, Google manages your Play Games profile, achievements, leaderboard scores, and
+        encrypted cloud save snapshots under
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+        You can view or delete your Play Games profile and saved game data at any time in your Android device's
+        <strong>Settings &rarr; Google &rarr; Play Games</strong> or at
+        <a href="https://myaccount.google.com/" target="_blank" rel="noopener">myaccount.google.com</a>.
+      </p>
 
-    <h2>4. Children's Privacy</h2>
-    <p>Arcside is suitable for all ages, including children under 13. We do not knowingly collect personal information from children, do not include social chat or user-generated text, and serve only G-rated, non-personalized ads.</p>
+      <h2>4. Children's Privacy</h2>
+      <p>
+        Arcside is suitable for all ages, including children under 13. We do not knowingly collect personal information
+        from children, do not include social chat or user-generated text, and serve only G-rated, non-personalized ads.
+      </p>
 
-    <h2>5. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
+      <h2>5. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated
+        revision date.
+      </p>
 
-    <h2>6. Contact</h2>
-    <p>If you have any questions about this Privacy Policy or Arcside, please reach out via our <a href="https://github.com/dsn5ft/dsn5ft.github.io/issues" target="_blank" rel="noopener">Support Page</a>.</p>
+      <h2>6. Support &amp; Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or Arcside, please reach out via our
+        <a href="https://github.com/dsn5ft/dsn5ft.github.io/issues" target="_blank" rel="noopener">Support Page</a>.
+      </p>
+
+      <footer>
+        &copy; 2026 Dan Nizri. All rights reserved.
+      </footer>
+    </main>
   </div>
 </body>
 </html>
