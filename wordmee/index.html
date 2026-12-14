@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordMee — Stump Your Friends</title>
+  <meta name="description" content="Pick your own secret word and challenge friends to guess it, or play unlimited random word-guessing puzzles across varying difficulty levels at wordmee.com." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+  <style>
+    :root {
+      --bg: #151418;
+      --surface: #232128;
+      --tile-empty: #36333b;
+      --border: rgba(230, 225, 229, 0.16);
+      --green: #559e5d;
+      --green-bright: #6bc474;
+      --gold: #b3ae4b;
+      --text: #e6e1e5;
+      --muted: #aea8b6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 22% 14%, rgba(85, 158, 93, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(179, 174, 75, 0.14) 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 840px; margin: 0 auto; padding: 36px 24px 72px; }
+    .topbar { margin-bottom: 28px; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(35, 33, 40, 0.9);
+      border: 1px solid rgba(107, 196, 116, 0.42);
+      color: var(--green-bright);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .back-btn:hover {
+      background: rgba(85, 158, 93, 0.18);
+      border-color: var(--green-bright);
+      transform: translateX(-2px);
+    }
+    .hero { text-align: center; margin-bottom: 44px; }
+    .logo {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1c1b1f;
+      border: 2px solid rgba(230, 225, 229, 0.28);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 32px rgba(85, 158, 93, 0.24);
+    }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .tile-word {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 6px auto 14px;
+      flex-wrap: wrap;
+    }
+    .tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .tile.correct {
+      background: var(--green);
+      border: 2px solid var(--green);
+      color: #1c1b1f;
+    }
+    .tile.elsewhere {
+      background: var(--gold);
+      border: 2px solid var(--gold);
+      color: #1c1b1f;
+    }
+    .tile.neutral {
+      background: var(--tile-empty);
+      border: 2px solid rgba(230, 225, 229, 0.45);
+      color: var(--text);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .tagline {
+      color: var(--green-bright);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(179, 174, 75, 0.48);
+      background: rgba(35, 33, 40, 0.9);
+      color: #e2dc78;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .cta-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .play-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #0e1610;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(85, 158, 93, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .play-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.09);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .card {
+      background: rgba(35, 33, 40, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--green-bright);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    footer {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--green-bright);
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      .tile { width: 40px; height: 40px; font-size: 1.15rem; }
+      .tile-word { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="back-btn" href="../">&larr; Back to Niz Games</a>
+    </nav>
+
+    <header class="hero">
+      <div class="logo">
+        <img src="./assets/icon.png" alt="WordMee icon" />
+      </div>
+      <h1 class="sr-only">WordMee</h1>
+      <div class="tile-word" aria-hidden="true">
+        <span class="tile correct">W</span>
+        <span class="tile neutral">O</span>
+        <span class="tile elsewhere">R</span>
+        <span class="tile correct">D</span>
+        <span class="tile correct">M</span>
+        <span class="tile elsewhere">E</span>
+        <span class="tile correct">E</span>
+      </div>
+      <p class="tagline">STUMP YOUR FRIENDS.</p>
+      <div class="pill">CUSTOM SECRET WORDS &bull; UNLIMITED RANDOM PUZZLES &bull; FREE ON WEB</div>
+      <div class="cta-wrap">
+        <a class="play-cta" href="https://wordmee.com" target="_blank" rel="noopener">
+          <span>Play Now at wordmee.com</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Make Your Own Puzzle</h2>
+        <p>Type in any secret word you want and send a direct challenge link to your friends to see how many guesses it takes them—or if you can stump them completely.</p>
+      </div>
+      <div class="card">
+        <h2>Unlimited Random Play</h2>
+        <p>Play solo as much as you want with endless random secret words spanning varying difficulty levels, with no daily lockout or waiting for tomorrow.</p>
+      </div>
+      <div class="card">
+        <h2>Instant Browser Play</h2>
+        <p>Jump straight in on phone or desktop with clean circular letter tiles and clear color-coded feedback—no download or account required.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <a href="../">All Games</a>
+        <a href="https://wordmee.com" target="_blank" rel="noopener">wordmee.com</a>
+        <a href="https://github.com/dsn5ft/dsn5ft.github.io/issues" target="_blank" rel="noopener">Support</a>
+      </p>
+      <p style="margin-top: 12px;">&copy; 2026 Dan Nizri &bull; WordMee</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: "T-Rex Turnpike — Website & Privacy Policy"
-    url: "https://nizgames.com/trex-turnpike/"
-    about: "Game overview and privacy policy for T-Rex Turnpike."
   - name: "Arcside — Website & Privacy Policy"
     url: "https://nizgames.com/arcside/"
     about: "Game overview and privacy policy for Arcside."
+  - name: "WordMee — Play Online"
+    url: "https://wordmee.com"
+    about: "Create custom secret-word challenges or play unlimited puzzles at wordmee.com."
+  - name: "T-Rex Turnpike — Website & Privacy Policy"
+    url: "https://nizgames.com/trex-turnpike/"
+    about: "Game overview and privacy policy for T-Rex Turnpike."

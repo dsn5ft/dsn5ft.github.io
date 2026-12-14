@@ -1,0 +1,33 @@
+name: "WordMee — Support & Bug Report"
+description: "Report a bug, ask a question, or share feedback for WordMee (wordmee.com)."
+title: "[WordMee] "
+labels: ["wordmee"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for playing **WordMee**! Fill out the details below so we can help quickly.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Bug Report
+        - Word List / Difficulty Feedback
+        - Feature Request
+        - General Support / Question
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & Device (optional)
+      placeholder: "e.g., Chrome on Android, Safari on iPhone, Desktop Chrome"
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened / How can we help?
+      description: Describe the issue, steps to reproduce (if a bug), or your feedback.
+      placeholder: "Describe what you saw or what you'd like help with..."
+    validations:
+      required: true
