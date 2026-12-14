@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arcside — Neon Slingshot Arcade</title>
   <meta name="description" content="Launch. Slingshot. Shatter. Curve mid-flight through 500 handcrafted neon stages, 50 chapters, and exciting Battle Modes." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
   <style>
     :root {
       --bg: #070D1D;
@@ -24,8 +26,8 @@
       min-height: 100vh;
       line-height: 1.6;
     }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-    .topbar { margin-bottom: 28px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 24px 72px; }
+    .topbar { margin-bottom: 24px; }
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -46,39 +48,32 @@
       border-color: rgba(0, 229, 255, 0.72);
       transform: translateX(-2px);
     }
-    .hero { text-align: center; margin-bottom: 44px; }
-    .logo {
-      width: 96px; height: 96px; margin: 0 auto 20px;
-      border-radius: 24px;
-      background: #0A1024;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 36px rgba(0, 229, 255, 0.22);
+    .hero { text-align: center; margin-bottom: 40px; }
+    .feature-banner {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 229, 255, 0.14);
+      background: #080E20;
     }
-    h1 {
-      font-size: clamp(2.4rem, 6vw, 3.6rem);
-      letter-spacing: 0.14em;
-      font-weight: 800;
-      text-shadow: 0 0 24px rgba(0, 229, 255, 0.45);
+    .feature-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
-    .tagline {
-      color: var(--cyan);
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      font-size: 1rem;
-      margin-top: 8px;
-    }
-    .pill {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.5);
-      background: rgba(14, 23, 48, 0.8);
-      color: var(--gold);
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .store-badges {
       display: flex;
@@ -155,6 +150,176 @@
       letter-spacing: 0.04em;
     }
     .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Screenshot Carousel */
+    .gallery-section {
+      margin-bottom: 48px;
+    }
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .gallery-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 229, 255, 0.36);
+      background: rgba(14, 23, 48, 0.9);
+      color: var(--cyan);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-arrow:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--cyan);
+      transform: scale(1.06);
+    }
+    .carousel-shell {
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 6px 2px 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .slide {
+      flex: 0 0 218px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .shot-btn {
+      display: block;
+      width: 100%;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #060B18;
+      padding: 0;
+      cursor: zoom-in;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .shot-btn:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.78);
+      box-shadow: 0 16px 36px rgba(0, 229, 255, 0.18);
+    }
+    .shot-btn img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 20;
+      object-fit: cover;
+      display: block;
+    }
+    .slide figcaption {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 16, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lb-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 92vw;
+      max-height: 92vh;
+    }
+    .lb-img {
+      max-height: 80vh;
+      max-width: 82vw;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      display: block;
+    }
+    .lb-caption {
+      margin-top: 12px;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 23, 48, 0.9);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: rgba(14, 23, 48, 0.92);
+      color: var(--cyan);
+      font-size: 1.6rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
     footer {
       text-align: center;
       padding-top: 28px;
@@ -169,6 +334,10 @@
       font-weight: 600;
     }
     footer a:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      .slide { flex: 0 0 192px; }
+      .lb-nav { width: 38px; height: 38px; font-size: 1.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -178,16 +347,10 @@
     </nav>
 
     <header class="hero">
-      <div class="logo" aria-hidden="true">
-        <svg width="64" height="64" viewBox="0 0 100 100" fill="none">
-          <path d="M74 22 A38 38 0 1 1 20 68" stroke="#FF1E6E" stroke-width="9" stroke-linecap="round"/>
-          <path d="M30 74 A31 31 0 1 1 72 32" stroke="#00E5FF" stroke-width="11" stroke-linecap="round"/>
-          <polygon points="50,34 66,50 50,66 34,50" fill="#FFE699"/>
-        </svg>
+      <h1 class="sr-only">Arcside — Launch. Slingshot. Shatter.</h1>
+      <div class="feature-banner">
+        <img src="./assets/feature_graphic.jpg" alt="Arcside — Launch. Slingshot. Shatter. 500 Stages, 50 Chapters, Fun Battle Modes" />
       </div>
-      <h1>ARCSIDE</h1>
-      <p class="tagline">LAUNCH. SLINGSHOT. SHATTER.</p>
-      <div class="pill">500 STAGES &bull; 50 CHAPTERS &bull; FUN BATTLE MODES</div>
 
       <div class="store-badges">
         <a class="store-badge" href="https://apps.apple.com/app/id6846118068" target="_blank" rel="noopener" aria-label="Download Arcside on the App Store">
@@ -230,6 +393,110 @@
       </div>
     </section>
 
+    <section class="gallery-section" aria-label="Arcside Screenshots">
+      <div class="gallery-header">
+        <h2 class="gallery-title">Screenshots</h2>
+        <div class="gallery-controls">
+          <button class="nav-arrow" type="button" id="carPrev" aria-label="Previous screenshots">&lsaquo;</button>
+          <button class="nav-arrow" type="button" id="carNext" aria-label="Next screenshots">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="carousel-shell">
+        <div class="carousel-track" id="carouselTrack">
+          <figure class="slide" data-index="0">
+            <button class="shot-btn" type="button" data-index="0" aria-label="View Home Screen full size">
+              <img src="./assets/screenshots/01_home.jpg" alt="Arcside — Home Screen" loading="eager" />
+            </button>
+            <figcaption>Home Screen</figcaption>
+          </figure>
+          <figure class="slide" data-index="1">
+            <button class="shot-btn" type="button" data-index="1" aria-label="View Campaign — First Arc full size">
+              <img src="./assets/screenshots/02_campaign_game.jpg" alt="Arcside — Campaign — First Arc" loading="eager" />
+            </button>
+            <figcaption>Campaign — First Arc</figcaption>
+          </figure>
+          <figure class="slide" data-index="2">
+            <button class="shot-btn" type="button" data-index="2" aria-label="View Campaign — 3-Star Mastery full size">
+              <img src="./assets/screenshots/03_campaign_stars.jpg" alt="Arcside — Campaign — 3-Star Mastery" loading="eager" />
+            </button>
+            <figcaption>Campaign — 3-Star Mastery</figcaption>
+          </figure>
+          <figure class="slide" data-index="3">
+            <button class="shot-btn" type="button" data-index="3" aria-label="View Campaign — 50 Chapters & Skins full size">
+              <img src="./assets/screenshots/04_campaign_chapters.jpg" alt="Arcside — Campaign — 50 Chapters & Skins" loading="eager" />
+            </button>
+            <figcaption>Campaign — 50 Chapters & Skins</figcaption>
+          </figure>
+          <figure class="slide" data-index="4">
+            <button class="shot-btn" type="button" data-index="4" aria-label="View Battle Mode — Player Setup full size">
+              <img src="./assets/screenshots/05_battle_players.jpg" alt="Arcside — Battle Mode — Player Setup" loading="lazy" />
+            </button>
+            <figcaption>Battle Mode — Player Setup</figcaption>
+          </figure>
+          <figure class="slide" data-index="5">
+            <button class="shot-btn" type="button" data-index="5" aria-label="View Battle Mode — 19 Match Types full size">
+              <img src="./assets/screenshots/06_battle_modes.jpg" alt="Arcside — Battle Mode — 19 Match Types" loading="lazy" />
+            </button>
+            <figcaption>Battle Mode — 19 Match Types</figcaption>
+          </figure>
+          <figure class="slide" data-index="6">
+            <button class="shot-btn" type="button" data-index="6" aria-label="View Battle — Arc Hockey full size">
+              <img src="./assets/screenshots/07_battle_arc_hockey.jpg" alt="Arcside — Battle — Arc Hockey" loading="lazy" />
+            </button>
+            <figcaption>Battle — Arc Hockey</figcaption>
+          </figure>
+          <figure class="slide" data-index="7">
+            <button class="shot-btn" type="button" data-index="7" aria-label="View Battle — Void Collapse full size">
+              <img src="./assets/screenshots/08_battle_void_collapse.jpg" alt="Arcside — Battle — Void Collapse" loading="lazy" />
+            </button>
+            <figcaption>Battle — Void Collapse</figcaption>
+          </figure>
+          <figure class="slide" data-index="8">
+            <button class="shot-btn" type="button" data-index="8" aria-label="View Battle — Neon Trail full size">
+              <img src="./assets/screenshots/09_battle_neon_trail.jpg" alt="Arcside — Battle — Neon Trail" loading="lazy" />
+            </button>
+            <figcaption>Battle — Neon Trail</figcaption>
+          </figure>
+          <figure class="slide" data-index="9">
+            <button class="shot-btn" type="button" data-index="9" aria-label="View Battle — Meteor Shower full size">
+              <img src="./assets/screenshots/10_battle_meteor_shower.jpg" alt="Arcside — Battle — Meteor Shower" loading="lazy" />
+            </button>
+            <figcaption>Battle — Meteor Shower</figcaption>
+          </figure>
+          <figure class="slide" data-index="10">
+            <button class="shot-btn" type="button" data-index="10" aria-label="View Battle — Vault Heist full size">
+              <img src="./assets/screenshots/11_battle_vault_heist.jpg" alt="Arcside — Battle — Vault Heist" loading="lazy" />
+            </button>
+            <figcaption>Battle — Vault Heist</figcaption>
+          </figure>
+          <figure class="slide" data-index="11">
+            <button class="shot-btn" type="button" data-index="11" aria-label="View Battle — Brick Breaker full size">
+              <img src="./assets/screenshots/12_battle_brick_breaker.jpg" alt="Arcside — Battle — Brick Breaker" loading="lazy" />
+            </button>
+            <figcaption>Battle — Brick Breaker</figcaption>
+          </figure>
+          <figure class="slide" data-index="12">
+            <button class="shot-btn" type="button" data-index="12" aria-label="View Battle — Neon Turf full size">
+              <img src="./assets/screenshots/13_battle_neon_turf.jpg" alt="Arcside — Battle — Neon Turf" loading="lazy" />
+            </button>
+            <figcaption>Battle — Neon Turf</figcaption>
+          </figure>
+          <figure class="slide" data-index="13">
+            <button class="shot-btn" type="button" data-index="13" aria-label="View Battle — Neon Race full size">
+              <img src="./assets/screenshots/14_battle_neon_race.jpg" alt="Arcside — Battle — Neon Race" loading="lazy" />
+            </button>
+            <figcaption>Battle — Neon Race</figcaption>
+          </figure>
+          <figure class="slide" data-index="14">
+            <button class="shot-btn" type="button" data-index="14" aria-label="View Messy Mode full size">
+              <img src="./assets/screenshots/15_messy_mode.jpg" alt="Arcside — Messy Mode" loading="lazy" />
+            </button>
+            <figcaption>Messy Mode</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <p>
         <a href="../">All Games</a>
@@ -239,5 +506,75 @@
       <p style="margin-top: 12px;">&copy; 2026 Arcside. All ages arcade fun.</p>
     </footer>
   </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lb-close" type="button" id="lbClose" aria-label="Close preview">&times;</button>
+    <button class="lb-nav lb-prev" type="button" id="lbPrev" aria-label="Previous screenshot">&lsaquo;</button>
+    <div class="lb-inner">
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+    <button class="lb-nav lb-next" type="button" id="lbNext" aria-label="Next screenshot">&rsaquo;</button>
+  </div>
+
+  <script>
+    (function () {
+      const shots = [
+      { src: "./assets/screenshots/01_home.jpg", caption: "Home Screen" },
+      { src: "./assets/screenshots/02_campaign_game.jpg", caption: "Campaign — First Arc" },
+      { src: "./assets/screenshots/03_campaign_stars.jpg", caption: "Campaign — 3-Star Mastery" },
+      { src: "./assets/screenshots/04_campaign_chapters.jpg", caption: "Campaign — 50 Chapters & Skins" },
+      { src: "./assets/screenshots/05_battle_players.jpg", caption: "Battle Mode — Player Setup" },
+      { src: "./assets/screenshots/06_battle_modes.jpg", caption: "Battle Mode — 19 Match Types" },
+      { src: "./assets/screenshots/07_battle_arc_hockey.jpg", caption: "Battle — Arc Hockey" },
+      { src: "./assets/screenshots/08_battle_void_collapse.jpg", caption: "Battle — Void Collapse" },
+      { src: "./assets/screenshots/09_battle_neon_trail.jpg", caption: "Battle — Neon Trail" },
+      { src: "./assets/screenshots/10_battle_meteor_shower.jpg", caption: "Battle — Meteor Shower" },
+      { src: "./assets/screenshots/11_battle_vault_heist.jpg", caption: "Battle — Vault Heist" },
+      { src: "./assets/screenshots/12_battle_brick_breaker.jpg", caption: "Battle — Brick Breaker" },
+      { src: "./assets/screenshots/13_battle_neon_turf.jpg", caption: "Battle — Neon Turf" },
+      { src: "./assets/screenshots/14_battle_neon_race.jpg", caption: "Battle — Neon Race" },
+      { src: "./assets/screenshots/15_messy_mode.jpg", caption: "Messy Mode" }
+      ];
+      const track = document.getElementById("carouselTrack");
+      const prevBtn = document.getElementById("carPrev");
+      const nextBtn = document.getElementById("carNext");
+      const step = () => Math.max(234, Math.floor(track.clientWidth * 0.72));
+      prevBtn.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      nextBtn.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCaption = document.getElementById("lbCaption");
+      let current = 0;
+
+      function openAt(idx) {
+        current = (idx + shots.length) % shots.length;
+        lbImg.src = shots[current].src;
+        lbImg.alt = "Arcside — " + shots[current].caption;
+        lbCaption.textContent = (current + 1) + " / " + shots.length + "  •  " + shots[current].caption;
+        lb.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLb() {
+        lb.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      track.querySelectorAll(".shot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openAt(Number(btn.dataset.index)));
+      });
+      document.getElementById("lbClose").addEventListener("click", closeLb);
+      document.getElementById("lbPrev").addEventListener("click", () => openAt(current - 1));
+      document.getElementById("lbNext").addEventListener("click", () => openAt(current + 1));
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("open")) return;
+        if (e.key === "Escape") closeLb();
+        else if (e.key === "ArrowLeft") openAt(current - 1);
+        else if (e.key === "ArrowRight") openAt(current + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
